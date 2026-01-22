@@ -1,0 +1,157 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!doctype html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="utf-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width,initial-scale=1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Share My Location&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body { font-family: Arial, sans-serif; margin: 0; padding: 24px; background:#0f1115; color:#e9eef6; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card { max-width: 720px; margin: 0 auto; background:#171a21; border:1px solid #2a2f3a; border-radius:16px; padding:18px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.muted { color:#aeb8c7; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.row { display:flex; gap:12px; flex-wrap:wrap; margin-top:12px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.box { flex:1; min-width: 220px; background:#10131a; border:1px solid #2a2f3a; border-radius:12px; padding:12px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button { cursor:pointer; border:0; border-radius:12px; padding:12px 14px; font-weight:700; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn { background:#2d7ff9; color:white; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn2 { background:#232836; color:#e9eef6; border:1px solid #2a2f3a; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.disabled { opacity:.5; cursor:not-allowed; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.ok { color:#6ee7a8; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.err { color:#ff7b7b; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>input[type="checkbox"] { transform: scale(1.2); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;📍 Share My Location&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="muted"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>This page can access your device location (only if you allow) and then send it to the owner of this link</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;b&gt;after you confirm&lt;/b&gt;.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="muted"&gt;Latitude&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="lat"&gt;—&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="muted"&gt;Longitude&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="lon"&gt;—&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="muted"&gt;Accuracy&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="acc"&gt;—&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="row" style="margin-top:16px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="btnGet" class="btn"&gt;Allow &amp; Get Location&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="btnSend" class="btn2 disabled" disabled&gt;Send to owner&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="margin-top:14px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;label class="muted"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="consent" type="checkbox" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>I consent to share my location with the owner of this link.</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p id="status" class="muted" style="margin-top:12px;"&gt;Status: waiting…&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 1) PUT YOUR WEBHOOK HERE (webhook.site URL works)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const WEBHOOK_URL = "https://webhook.site/PUT-YOUR-ID-HERE";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let coords = null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const elLat = document.getElementById("lat");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const elLon = document.getElementById("lon");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const elAcc = document.getElementById("acc");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const statusEl = document.getElementById("status");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const btnGet = document.getElementById("btnGet");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const btnSend = document.getElementById("btnSend");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const consent = document.getElementById("consent");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function setStatus(msg, cls="muted") {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>statusEl.className = cls;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>statusEl.textContent = "Status: " + msg;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function updateSendEnabled() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const ok = !!coords &amp;&amp; consent.checked;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btnSend.disabled = !ok;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btnSend.classList.toggle("disabled", !ok);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>btnGet.addEventListener("click", () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!navigator.geolocation) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setStatus("Geolocation is not supported in this browser.", "err");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>setStatus("Requesting location permission…");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>navigator.geolocation.getCurrentPosition(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>(pos) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>coords = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lat: pos.coords.latitude,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lon: pos.coords.longitude,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>accuracy: pos.coords.accuracy,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>timestamp: new Date(pos.timestamp).toISOString(),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>};</p>
+<p class="p1"><span class="Apple-converted-space">          </span>elLat.textContent = coords.lat.toFixed(6);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>elLon.textContent = coords.lon.toFixed(6);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>elAcc.textContent = Math.round(coords.accuracy) + " m";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>setStatus("Location captured. Check the consent box to enable sending.", "ok");</p>
+<p class="p1"><span class="Apple-converted-space">          </span>updateSendEnabled();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>(err) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>setStatus("Permission denied or unavailable: " + err.message, "err");</p>
+<p class="p1"><span class="Apple-converted-space">          </span>coords = null;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>updateSendEnabled();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>consent.addEventListener("change", updateSendEnabled);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>btnSend.addEventListener("click", async () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!coords || !consent.checked) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>setStatus("Sending location…");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const payload = {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>...coords,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>userAgent: navigator.userAgent,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>page: location.href,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const res = await fetch(WEBHOOK_URL, {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>method: "POST",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>headers: { "Content-Type": "application/json" },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>body: JSON.stringify(payload),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!res.ok) throw new Error("HTTP " + res.status);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setStatus("✅ Sent successfully.", "ok");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setStatus("❌ Failed to send: " + e.message, "err");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
